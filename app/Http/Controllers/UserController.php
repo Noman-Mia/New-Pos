@@ -8,12 +8,20 @@ use App\Models\User;
 class UserController extends Controller
 {
     function UserRegistration(Request $request){
-       return User::create([
+        try{
+             User::create([
             'firstName' => $request->input('firstName'),
             'lastName' => $request->input('lastName'),
             'email' => $request->input('email'),
             'mobile' => $request->input('mobile'),
             'password' => $request->input('password'),
         ]);
+        }catch(\Exception $e){
+            return response()->json([
+                'status'=> 'error',
+                'message' => 'Registration failed: '.$e->getMessage()
+            ], 500);
+        }
+       
     }
 }
