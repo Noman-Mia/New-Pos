@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Helper\JWTToken; 
 
 class UserController extends Controller
 {
@@ -24,4 +25,24 @@ class UserController extends Controller
         }
        
     }
+
+    function UserLogin(Request $request){
+        $count=User::where('email','=',$request->input('email'))
+        ->where('password','=',$request->input('password'))
+        ->count();
+        if($count==1){
+            $token = JWTToken::CreateToken($request->input('email'));
+            return response()->json([
+                'status'=>'success',
+                'message'=>'User Login successful',
+                'token'=> $token
+            ],200);
+        }else{
+            return response()->json([
+                'status'=>'failed',
+                'message'=>'unAuthorized'
+            ],200);
+        }
+    }
 }
+    
